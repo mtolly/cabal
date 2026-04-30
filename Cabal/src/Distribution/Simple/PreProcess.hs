@@ -682,7 +682,8 @@ ppC2hs bi lbi clbi =
                 ++ ["--cppopts=-include" ++ u (autogenComponentModulesDir lbi clbi </> makeRelativePathEx cppHeaderName)]
                 ++ ["--include=" ++ outBaseDir]
                 -- Options from dependent packages
-                ++ [ "--cppopts=" ++ opt
+                ++ nubOrd
+                   [ "--cppopts=" ++ opt
                    | pkg <- pkgs
                    , opt <-
                       ["-I" ++ opt | opt <- Installed.includeDirs pkg]
